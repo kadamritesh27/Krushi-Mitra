@@ -1,0 +1,584 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+/* Main Page */
+.plant-ai-page {
+    max-width: 1150px;
+    margin: 25px auto;
+    padding: 20px;
+    color: #183b2a;
+    font-family: Arial, sans-serif;
+}
+
+/* Hero */
+.plant-ai-hero {
+    background: linear-gradient(120deg, #064e32, #15803d, #65a30d);
+    border-radius: 24px;
+    padding: 45px 35px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 25px;
+    box-shadow: 0 12px 30px rgba(22,101,52,0.2);
+}
+
+.plant-ai-hero::after {
+    content: "🌿";
+    position: absolute;
+    right: 55px;
+    bottom: -30px;
+    font-size: 160px;
+    opacity: 0.18;
+}
+
+.plant-ai-label {
+    display: inline-block;
+    padding: 8px 16px;
+    background: rgba(255,255,255,0.18);
+    border-radius: 30px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+.plant-ai-hero h1 {
+    font-size: 36px;
+    color: white;
+    margin: 0 0 15px;
+    font-weight: 800;
+}
+
+.plant-ai-hero p {
+    color: #e2f5e8;
+    font-size: 16px;
+    line-height: 1.7;
+    max-width: 620px;
+    margin: 0;
+}
+
+/* Feature Cards */
+.plant-ai-features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+.plant-feature {
+    background: white;
+    border: 1px solid #e1efdf;
+    padding: 22px;
+    border-radius: 17px;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.04);
+    transition: 0.3s;
+}
+
+.plant-feature:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(22,101,52,0.12);
+}
+
+.plant-feature-icon {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.plant-feature h3 {
+    color: #166534;
+    font-size: 17px;
+    margin: 0 0 8px;
+}
+
+.plant-feature p {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Upload Card */
+.plant-upload-card {
+    background: linear-gradient(145deg, #ffffff, #f0fdf4);
+    border: 1px solid #dcefdc;
+    padding: 30px;
+    border-radius: 22px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+    margin-bottom: 28px;
+}
+
+.plant-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 22px;
+}
+
+.plant-section-icon {
+    background: #dcfce7;
+    width: 50px;
+    height: 50px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+}
+
+.plant-section-heading h2 {
+    color: #14532d;
+    font-size: 23px;
+    margin: 0;
+}
+
+.plant-section-heading p {
+    color: #64748b;
+    font-size: 13px;
+    margin: 5px 0 0;
+}
+
+/* Upload Area */
+.plant-drop-area {
+    border: 2px dashed #86c99b;
+    border-radius: 17px;
+    background: #f7fef8;
+    padding: 35px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.plant-drop-area:hover,
+.plant-drop-area.drag-over {
+    background: #e9f9ed;
+    border-color: #15803d;
+}
+
+.plant-upload-icon {
+    font-size: 55px;
+    margin-bottom: 12px;
+}
+
+.plant-drop-area h3 {
+    color: #166534;
+    margin: 0 0 10px;
+}
+
+.plant-drop-area p {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.plant-file-input {
+    display: none;
+}
+
+.plant-browse-btn {
+    display: inline-block;
+    background: #dcfce7;
+    color: #166534;
+    padding: 11px 22px;
+    border-radius: 9px;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+.plant-file-name {
+    color: #15803d;
+    font-weight: bold;
+    margin-top: 15px;
+    word-break: break-word;
+}
+
+/* Preview */
+.plant-preview {
+    display: none;
+    margin: 22px auto 0;
+    text-align: center;
+}
+
+.plant-preview img {
+    max-width: 100%;
+    max-height: 320px;
+    border-radius: 15px;
+    border: 3px solid #dcfce7;
+    object-fit: contain;
+}
+
+.plant-preview p {
+    color: #166534;
+    font-weight: bold;
+}
+
+/* Submit Button */
+.plant-detect-btn {
+    display: block;
+    width: 100%;
+    margin-top: 22px;
+    padding: 16px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(120deg, #15803d, #22a447);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 5px 15px rgba(22,163,74,0.2);
+}
+
+.plant-detect-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 20px rgba(22,163,74,0.3);
+}
+
+.plant-detect-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Results */
+.plant-result-card {
+    background: white;
+    border: 1px solid #d9efdc;
+    border-radius: 20px;
+    padding: 28px;
+    margin-bottom: 25px;
+    box-shadow: 0 7px 25px rgba(0,0,0,0.05);
+}
+
+.plant-result-heading {
+    color: #166534;
+    font-size: 23px;
+    margin: 0 0 18px;
+}
+
+.plant-result-box {
+    background: linear-gradient(120deg, #ecfdf5, #f0fdf4);
+    border-left: 5px solid #16a34a;
+    padding: 22px;
+    border-radius: 12px;
+    color: #14532d;
+    font-size: 17px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.plant-result-image {
+    display: block;
+    max-width: 100%;
+    max-height: 320px;
+    margin: 20px auto;
+    border-radius: 15px;
+    border: 3px solid #dcfce7;
+    object-fit: contain;
+}
+
+/* Error */
+.plant-error {
+    background: #fff7ed;
+    border: 1px solid #fed7aa;
+    border-left: 5px solid #f97316;
+    padding: 20px;
+    border-radius: 13px;
+    margin-bottom: 25px;
+    color: #9a3412;
+}
+
+/* Footer */
+.plant-ai-footer {
+    background: linear-gradient(120deg, #ecfdf5, #f7fee7);
+    border: 1px solid #d9f0d6;
+    padding: 20px;
+    border-radius: 15px;
+    color: #3f6849;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* Responsive */
+@media(max-width: 750px) {
+    .plant-ai-page {
+        padding: 10px;
+    }
+
+    .plant-ai-hero {
+        padding: 35px 22px;
+    }
+
+    .plant-ai-hero h1 {
+        font-size: 27px;
+    }
+
+    .plant-ai-hero::after {
+        right: 10px;
+        font-size: 90px;
+    }
+
+    .plant-ai-features {
+        grid-template-columns: 1fr;
+    }
+
+    .plant-upload-card,
+    .plant-result-card {
+        padding: 20px;
+    }
+}
+</style>
+
+
+<div class="plant-ai-page">
+
+    <!-- Hero Section -->
+    <div class="plant-ai-hero">
+
+        <div class="plant-ai-label">
+            🤖 AI POWERED AGRICULTURE
+        </div>
+
+        <h1>🌿 AI Plant Doctor</h1>
+
+        <p>
+            Protect your crops with intelligent plant disease detection.
+            Upload a plant leaf image and let our AI model analyze it
+            to identify possible plant diseases.
+        </p>
+
+    </div>
+
+
+    <!-- Features -->
+    <div class="plant-ai-features">
+
+        <div class="plant-feature">
+            <div class="plant-feature-icon">🤖</div>
+            <h3>AI Detection</h3>
+            <p>Uses a trained AI model to analyze uploaded plant leaf images.</p>
+        </div>
+
+        <div class="plant-feature">
+            <div class="plant-feature-icon">📸</div>
+            <h3>Easy Upload</h3>
+            <p>Upload a clear image of a plant leaf for analysis.</p>
+        </div>
+
+        <div class="plant-feature">
+            <div class="plant-feature-icon">🌱</div>
+            <h3>Crop Protection</h3>
+            <p>Get an initial indication that can help with crop monitoring.</p>
+        </div>
+
+    </div>
+
+
+    <!-- Upload Section -->
+    <div class="plant-upload-card">
+
+        <div class="plant-section-heading">
+
+            <div class="plant-section-icon">📷</div>
+
+            <div>
+                <h2>Upload Plant Leaf Image</h2>
+                <p>Select a clear image to begin AI analysis.</p>
+            </div>
+
+        </div>
+
+
+        <form method="POST"
+              action="/plant-disease"
+              enctype="multipart/form-data"
+              id="plantForm">
+
+            <label for="leafImage" class="plant-drop-area" id="dropArea">
+
+                <div class="plant-upload-icon">🍃</div>
+
+                <h3>Upload Your Plant Image</h3>
+
+                <p>
+                    Drag and drop your image here or browse your device.
+                </p>
+
+                <span class="plant-browse-btn">
+                    Choose Image
+                </span>
+
+                <p>Supported image formats: JPG, JPEG, PNG</p>
+
+                <input type="file"
+                       name="leaf_image"
+                       id="leafImage"
+                       class="plant-file-input"
+                       accept="image/jpeg,image/png,image/webp"
+                       required>
+
+                <div class="plant-file-name" id="fileName"></div>
+
+            </label>
+
+
+            <!-- Image Preview -->
+            <div class="plant-preview" id="imagePreview">
+
+                <p>🖼️ Image Preview</p>
+
+                <img id="previewImage" src="" alt="Selected plant leaf">
+
+            </div>
+
+
+            <button type="submit"
+                    class="plant-detect-btn"
+                    id="detectButton">
+
+                🔍 Detect Plant Disease
+
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- Error Message -->
+    {% if error %}
+
+    <div class="plant-error">
+        <h3>⚠️ Upload or Detection Error</h3>
+        <p>{{ error }}</p>
+    </div>
+
+    {% endif %}
+
+
+    <!-- Uploaded Image and Result -->
+    {% if image_path or result %}
+
+    <div class="plant-result-card">
+
+        <h2 class="plant-result-heading">
+            🌿 AI Detection Report
+        </h2>
+
+        {% if image_path %}
+
+        <h3>Uploaded Plant Image</h3>
+
+        <img class="plant-result-image"
+             src="{{ url_for('static', filename=image_path) }}"
+             alt="Uploaded plant leaf">
+
+        {% endif %}
+
+
+        {% if result %}
+
+        <h3>🤖 AI Prediction Result</h3>
+
+        <div class="plant-result-box">
+            {{ result }}
+        </div>
+
+        {% endif %}
+
+    </div>
+
+    {% endif %}
+
+
+    <!-- Footer Information -->
+    <div class="plant-ai-footer">
+
+        <strong>ℹ️ Important Information</strong><br>
+
+        AI predictions are model-based indications, not guaranteed
+        diagnoses. Results may be affected by image quality and
+        lighting. Consult an agricultural expert before making
+        treatment decisions.
+
+    </div>
+
+</div>
+
+
+<script>
+const fileInput = document.getElementById("leafImage");
+const dropArea = document.getElementById("dropArea");
+const preview = document.getElementById("imagePreview");
+const previewImage = document.getElementById("previewImage");
+const fileName = document.getElementById("fileName");
+const form = document.getElementById("plantForm");
+const detectButton = document.getElementById("detectButton");
+
+let currentPreviewURL = null;
+
+
+function showImage(file) {
+
+    if (!file) return;
+
+    const allowedTypes = [
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+    ];
+
+    if (!allowedTypes.includes(file.type)) {
+        alert("Please select a JPG, PNG or WEBP image.");
+        fileInput.value = "";
+        preview.style.display = "none";
+        fileName.textContent = "";
+        return;
+    }
+
+    if (currentPreviewURL) {
+        URL.revokeObjectURL(currentPreviewURL);
+    }
+
+    currentPreviewURL = URL.createObjectURL(file);
+
+    previewImage.src = currentPreviewURL;
+    preview.style.display = "block";
+    fileName.textContent = "Selected: " + file.name;
+}
+
+
+fileInput.addEventListener("change", function() {
+    showImage(this.files[0]);
+});
+
+
+dropArea.addEventListener("dragover", function(event) {
+    event.preventDefault();
+    dropArea.classList.add("drag-over");
+});
+
+
+dropArea.addEventListener("dragleave", function() {
+    dropArea.classList.remove("drag-over");
+});
+
+
+dropArea.addEventListener("drop", function(event) {
+    event.preventDefault();
+    dropArea.classList.remove("drag-over");
+
+    const files = event.dataTransfer.files;
+
+    if (files.length > 0) {
+        fileInput.files = files;
+        showImage(files[0]);
+    }
+});
+
+
+form.addEventListener("submit", function() {
+    detectButton.disabled = true;
+    detectButton.textContent = "⏳ Analyzing Plant Image...";
+});
+</script>
+
+{% endblock %}

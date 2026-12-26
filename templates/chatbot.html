@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+.chat-container {
+    max-width: 850px;
+    margin: 25px auto;
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 8px 30px rgba(0,80,30,0.10);
+}
+
+.chat-heading {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.chat-heading .icon {
+    font-size: 55px;
+}
+
+.chat-heading h2 {
+    color: #105c32;
+    margin: 10px 0;
+}
+
+.chat-heading p {
+    color: #718075;
+}
+
+.chat-answer {
+    background: #e9f8ed;
+    border-left: 5px solid #168044;
+    padding: 20px;
+    border-radius: 12px;
+    margin: 25px 0;
+    line-height: 1.8;
+    white-space: pre-wrap;
+}
+
+.chat-input {
+    margin-top: 25px;
+}
+
+.chat-input textarea {
+    width: 100%;
+    min-height: 120px;
+    resize: vertical;
+}
+
+.chat-input button {
+    width: 100%;
+    margin-top: 10px;
+    padding: 15px;
+    font-size: 16px;
+}
+
+.chat-examples {
+    margin-top: 25px;
+    background: #f5faf5;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.chat-examples p {
+    margin: 10px 0;
+    color: #315b3d;
+}
+
+@media(max-width:600px) {
+    .chat-container {
+        padding: 18px;
+    }
+}
+</style>
+
+<div class="chat-container">
+
+    <div class="chat-heading">
+        <div class="icon">🤖🌱</div>
+        <h2>Krushi Mitra AI Assistant</h2>
+        <p>Your smart farming assistant, available anytime.</p>
+    </div>
+
+    <form method="POST" action="{{ url_for('chatbot') }}"
+          class="chat-input">
+
+        <label><strong>Ask your farming question</strong></label>
+
+        <textarea
+            name="question"
+            placeholder="Example: Which fertilizer is suitable for soybean?"
+            maxlength="2000"
+            required></textarea>
+
+        <button type="submit">Ask AI Assistant</button>
+
+    </form>
+
+    {% if answer %}
+    <div class="chat-answer">
+        <strong>🌿 AI Assistant Response</strong>
+        <br><br>
+        {{ answer }}
+    </div>
+    {% endif %}
+
+    <div class="chat-examples">
+        <h3>Try asking:</h3>
+        <p>🌾 Which crop is suitable for black soil?</p>
+        <p>💧 How often should I irrigate wheat?</p>
+        <p>🍅 How can I prevent tomato leaf diseases?</p>
+        <p>🧪 How can I improve soil fertility?</p>
+    </div>
+
+</div>
+
+{% endblock %}

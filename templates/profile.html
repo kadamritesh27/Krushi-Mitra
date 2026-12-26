@@ -1,0 +1,257 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+.profile-page {
+    padding: 20px 10px;
+    background: #f0fdf4;
+    border-radius: 20px;
+}
+
+.profile-header {
+    background: linear-gradient(120deg, #065f46, #16a34a);
+    color: white;
+    padding: 35px;
+    border-radius: 18px;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.profile-avatar {
+    width: 95px;
+    height: 95px;
+    border-radius: 50%;
+    background: #fef9c3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    margin: 0 auto 15px;
+    border: 4px solid white;
+}
+
+.profile-header h1 {
+    margin: 5px;
+}
+
+.profile-header p {
+    color: #dcfce7;
+}
+
+.profile-card {
+    max-width: 750px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(0,0,0,.07);
+}
+
+.profile-card h2 {
+    color: #166534;
+    margin-bottom: 25px;
+}
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.profile-field label {
+    display: block;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 8px;
+}
+
+.profile-field input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px;
+    border: 1px solid #d1d5db;
+    border-radius: 9px;
+    outline: none;
+    font-size: 15px;
+    transition: .3s;
+}
+
+.profile-field input:focus {
+    border-color: #16a34a;
+    box-shadow: 0 0 0 3px rgba(22,163,74,.12);
+}
+
+.profile-field input[readonly] {
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+.profile-actions {
+    margin-top: 25px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.save-profile {
+    border: none;
+    padding: 14px 25px;
+    background: linear-gradient(120deg, #15803d, #22c55e);
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.save-profile:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px rgba(22,163,74,.25);
+}
+
+.back-dashboard {
+    padding: 14px 22px;
+    background: #e2e8f0;
+    color: #334155;
+    text-decoration: none;
+    border-radius: 9px;
+    font-weight: bold;
+}
+
+.profile-note {
+    margin-top: 22px;
+    padding: 15px;
+    background: #fef9c3;
+    border-radius: 10px;
+    color: #854d0e;
+    font-size: 14px;
+}
+
+@media(max-width:600px) {
+    .profile-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-card {
+        padding: 20px;
+    }
+
+    .profile-header {
+        padding: 25px 15px;
+    }
+}
+</style>
+
+<div class="profile-page">
+
+    <div class="profile-header">
+
+        <div class="profile-avatar">👨‍🌾</div>
+
+        <h1>Farmer Profile</h1>
+
+        <p>Manage your personal and farming details</p>
+
+    </div>
+
+    <div class="profile-card">
+
+        <h2>👤 Personal Information</h2>
+
+        <form method="POST" action="{{ url_for('profile') }}">
+
+            <div class="profile-grid">
+
+                <div class="profile-field">
+                    <label>Full Name</label>
+                    <input
+                        type="text"
+                        name="name"
+                        value="{{ user.name }}"
+                        maxlength="100"
+                        required
+                    >
+                </div>
+
+                <div class="profile-field">
+                    <label>Email Address</label>
+                    <input
+                        type="email"
+                        value="{{ user.email }}"
+                        readonly
+                    >
+                </div>
+
+                <div class="profile-field">
+                    <label>Mobile Number</label>
+                    <input
+                        type="tel"
+                        name="phone"
+                        value="{{ user.phone or '' }}"
+                        maxlength="15"
+                        placeholder="Enter mobile number"
+                    >
+                </div>
+
+                <div class="profile-field">
+                    <label>Village</label>
+                    <input
+                        type="text"
+                        name="village"
+                        value="{{ user.village or '' }}"
+                        maxlength="100"
+                        placeholder="Enter village name"
+                    >
+                </div>
+
+                <div class="profile-field">
+                    <label>District</label>
+                    <input
+                        type="text"
+                        name="district"
+                        value="{{ user.district or '' }}"
+                        maxlength="100"
+                        placeholder="Enter district"
+                    >
+                </div>
+
+                <div class="profile-field">
+                    <label>State</label>
+                    <input
+                        type="text"
+                        name="state"
+                        value="{{ user.state or '' }}"
+                        maxlength="100"
+                        placeholder="Enter state"
+                    >
+                </div>
+
+            </div>
+
+            <div class="profile-actions">
+
+                <button type="submit" class="save-profile">
+                    💾 Save Profile
+                </button>
+
+                <a href="{{ url_for('dashboard') }}"
+                   class="back-dashboard">
+                    ← Dashboard
+                </a>
+
+            </div>
+
+        </form>
+
+        <div class="profile-note">
+            💡 Keep your contact and location details updated
+            to maintain your farmer profile.
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

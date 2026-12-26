@@ -1,0 +1,236 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+.register-page {
+    min-height: 75vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 15px;
+    background: linear-gradient(135deg, #dcfce7, #f0fdf4, #fef9c3);
+    border-radius: 20px;
+}
+
+.register-container {
+    width: 100%;
+    max-width: 950px;
+    min-height: 550px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: white;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 15px 45px rgba(0, 70, 35, 0.18);
+    animation: registerAppear 0.8s ease;
+}
+
+@keyframes registerAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.register-image {
+    background:
+        linear-gradient(rgba(0, 65, 30, 0.35), rgba(0, 65, 30, 0.7)),
+        url("https://images.unsplash.com/photo-1499529112087-3cb3b73cec95?auto=format&fit=crop&w=1000&q=85");
+    background-size: cover;
+    background-position: center;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 40px;
+}
+
+.register-image h2 {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.register-image p {
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.register-form {
+    padding: 45px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.register-icon {
+    font-size: 42px;
+    text-align: center;
+}
+
+.register-form h2 {
+    text-align: center;
+    color: #166534;
+    font-size: 28px;
+    margin: 12px 0 8px;
+}
+
+.register-subtitle {
+    text-align: center;
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+.register-form label {
+    color: #334155;
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.register-form input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    margin-bottom: 17px;
+    outline: none;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.register-form input:focus {
+    border-color: #16a34a;
+    box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.13);
+}
+
+.register-button {
+    width: 100%;
+    border: none;
+    padding: 15px;
+    background: linear-gradient(120deg, #15803d, #22c55e);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.register-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(22, 163, 74, 0.3);
+}
+
+.login-text {
+    text-align: center;
+    margin-top: 22px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.login-text a {
+    color: #15803d;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.login-text a:hover {
+    text-decoration: underline;
+}
+
+@media(max-width: 700px) {
+    .register-container {
+        grid-template-columns: 1fr;
+    }
+
+    .register-image {
+        min-height: 180px;
+        padding: 25px;
+    }
+
+    .register-image h2 {
+        font-size: 25px;
+    }
+
+    .register-form {
+        padding: 35px 25px;
+    }
+}
+</style>
+
+<div class="register-page">
+
+    <div class="register-container">
+
+        <div class="register-image">
+            <h2>🌱 Join Krushi Mitra</h2>
+
+            <p>
+                Start your smart farming journey.
+                Get access to crop recommendations,
+                plant disease detection, weather updates
+                and government agriculture schemes.
+            </p>
+        </div>
+
+        <div class="register-form">
+
+            <div class="register-icon">👨‍🌾</div>
+
+            <h2>Create Account</h2>
+
+            <p class="register-subtitle">
+                Register to access smart agriculture services.
+            </p>
+
+            <form method="POST" action="{{ url_for('register') }}">
+
+                <label>Full Name</label>
+                <input
+                    type="text"
+                    name="name"
+                    placeholder="Enter your full name"
+                    required
+                >
+
+                <label>Email Address</label>
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="Enter your email address"
+                    required
+                >
+
+                <label>Password</label>
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Create a password"
+                    minlength="8"
+                    required
+                >
+
+                <button type="submit" class="register-button">
+                    Create My Account →
+                </button>
+
+            </form>
+
+            <div class="login-text">
+                Already have an account?
+                <a href="{{ url_for('login') }}">Login Here</a>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,420 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+.km-home {
+    font-family: Arial, sans-serif;
+    color: #244333;
+    overflow: hidden;
+}
+
+.km-hero {
+    min-height: 480px;
+    padding: 65px 45px;
+    border-radius: 25px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background:
+        linear-gradient(90deg, rgba(0,45,25,.90), rgba(0,70,35,.55)),
+        url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1800&q=85")
+        center/cover;
+    color: white;
+    animation: fadeIn 1s ease;
+}
+
+.km-hero-content {
+    max-width: 650px;
+    position: relative;
+    z-index: 2;
+}
+
+.km-badge {
+    display: inline-block;
+    padding: 10px 18px;
+    border-radius: 30px;
+    background: #facc15;
+    color: #23431f;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.km-hero h1 {
+    color: white;
+    font-size: clamp(38px, 5vw, 60px);
+    line-height: 1.15;
+    margin: 22px 0;
+}
+
+.km-hero p {
+    color: #f0fdf4;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.km-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 28px;
+}
+
+.km-btn {
+    padding: 15px 25px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.km-btn:hover {
+    transform: translateY(-5px);
+}
+
+.km-primary {
+    background: #facc15;
+    color: #25421e;
+}
+
+.km-secondary {
+    border: 2px solid white;
+    color: white;
+}
+
+.km-floating {
+    position: absolute;
+    right: 9%;
+    top: 15%;
+    font-size: 100px;
+    animation: floatLeaf 4s infinite ease-in-out;
+    opacity: .75;
+}
+
+.km-section {
+    padding: 35px 0;
+}
+
+.km-title {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.km-title h2 {
+    color: #166534;
+    font-size: 30px;
+}
+
+.km-title p {
+    color: #64748b;
+}
+
+.km-features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.km-card {
+    display: block;
+    padding: 27px;
+    border-radius: 20px;
+    text-decoration: none;
+    color: #244333;
+    background: white;
+    border: 1px solid #e5eee5;
+    box-shadow: 0 5px 20px rgba(0,0,0,.05);
+    transition: .35s;
+    animation: cardUp .8s ease both;
+}
+
+.km-card:hover {
+    transform: translateY(-9px);
+    box-shadow: 0 15px 30px rgba(22,101,52,.15);
+}
+
+.km-icon {
+    font-size: 35px;
+    margin-bottom: 15px;
+    display: inline-block;
+    transition: .3s;
+}
+
+.km-card:hover .km-icon {
+    transform: scale(1.2) rotate(8deg);
+}
+
+.km-card h3 {
+    color: #166534;
+}
+
+.km-card p {
+    color: #64748b;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.km-card span {
+    color: #15803d;
+    font-weight: bold;
+}
+
+.km-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.km-photo {
+    height: 230px;
+    border-radius: 18px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 7px 20px rgba(0,0,0,.1);
+}
+
+.km-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .6s;
+}
+
+.km-photo:hover img {
+    transform: scale(1.12);
+}
+
+.km-photo-label {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 35px 15px 15px;
+    color: white;
+    font-weight: bold;
+    background: linear-gradient(transparent, rgba(0,0,0,.8));
+}
+
+.km-about {
+    margin: 40px 0;
+    padding: 45px 25px;
+    text-align: center;
+    border-radius: 22px;
+    background: linear-gradient(120deg, #dcfce7, #fef9c3, #e0f2fe);
+}
+
+.km-about h2 {
+    color: #14532d;
+}
+
+.km-about p {
+    max-width: 800px;
+    margin: auto;
+    line-height: 1.8;
+    color: #46634f;
+}
+
+.km-footer {
+    padding: 25px;
+    text-align: center;
+    color: #64748b;
+    background: #f0fdf4;
+    border-radius: 15px;
+}
+
+@keyframes floatLeaf {
+    0%,100% { transform: translateY(0) rotate(0); }
+    50% { transform: translateY(-25px) rotate(15deg); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes cardUp {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width: 800px) {
+    .km-features, .km-gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .km-hero {
+        padding: 40px 25px;
+    }
+}
+
+@media(max-width: 550px) {
+    .km-features, .km-gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .km-hero {
+        min-height: 400px;
+        padding: 30px 20px;
+    }
+
+    .km-floating {
+        right: 5%;
+        top: 5%;
+        font-size: 65px;
+    }
+}
+</style>
+
+
+<div class="km-home">
+
+    <!-- HERO -->
+    <section class="km-hero">
+
+        <div class="km-hero-content">
+
+            <span class="km-badge">
+                🌱 SMART AGRICULTURE TECHNOLOGY
+            </span>
+
+            <h1>Smart Farming,<br>Better Future.</h1>
+
+            <p>
+                Welcome to Krushi Mitra! Discover smarter farming
+                with AI plant disease detection, crop recommendations,
+                weather forecasts and agricultural market information.
+            </p>
+
+            <div class="km-buttons">
+                <a href="/login" class="km-btn km-primary">
+                    Get Started →
+                </a>
+
+                <a href="/register" class="km-btn km-secondary">
+                    Create Account
+                </a>
+            </div>
+
+        </div>
+
+        <div class="km-floating">🌿</div>
+
+    </section>
+
+
+    <!-- SERVICES -->
+    <section class="km-section">
+
+        <div class="km-title">
+            <h2>🌾 Explore Our Smart Services</h2>
+            <p>Technology and information for better farming decisions.</p>
+        </div>
+
+        <div class="km-features">
+
+            <a href="/crop-recommendation" class="km-card">
+                <div class="km-icon">🌱</div>
+                <h3>Crop Recommendation</h3>
+                <p>Explore crop suggestions using soil and weather conditions.</p>
+                <span>Explore →</span>
+            </a>
+
+            <a href="/plant-disease" class="km-card">
+                <div class="km-icon">🍃</div>
+                <h3>AI Plant Doctor</h3>
+                <p>Upload leaf images to check for possible plant diseases.</p>
+                <span>Detect Disease →</span>
+            </a>
+
+            <a href="/weather" class="km-card">
+                <div class="km-icon">🌦️</div>
+                <h3>Weather Forecast</h3>
+                <p>Explore weather conditions and agricultural advisories.</p>
+                <span>Check Weather →</span>
+            </a>
+
+            <a href="/mandi-prices" class="km-card">
+                <div class="km-icon">📊</div>
+                <h3>Live Mandi Prices</h3>
+                <p>Check available government market price records.</p>
+                <span>View Prices →</span>
+            </a>
+
+            <a href="/schemes" class="km-card">
+                <div class="km-icon">🏛️</div>
+                <h3>Government Schemes</h3>
+                <p>Discover agricultural schemes and farmer support.</p>
+                <span>Explore Schemes →</span>
+            </a>
+
+            <a href="/notifications" class="km-card">
+                <div class="km-icon">🔔</div>
+                <h3>Farmer Notifications</h3>
+                <p>Stay updated with important agricultural announcements.</p>
+                <span>View Updates →</span>
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- FARMING PHOTO GALLERY -->
+    <section class="km-section">
+
+        <div class="km-title">
+            <h2>🌻 The Beauty of Agriculture</h2>
+            <p>Celebrating farmers, green fields and a growing future.</p>
+        </div>
+
+        <div class="km-gallery">
+
+            <div class="km-photo">
+                <img
+                    src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80"
+                    alt="Green agricultural fields">
+                <div class="km-photo-label">🌾 Beautiful Green Fields</div>
+            </div>
+
+            <div class="km-photo">
+                <img
+                    src="https://images.unsplash.com/photo-1499529112087-3cb3b73cec95?auto=format&fit=crop&w=800&q=80"
+                    alt="Agriculture and nature">
+                <div class="km-photo-label">🌱 Nature and Farming</div>
+            </div>
+
+            <div class="km-photo">
+                <img
+                    src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=800&q=80"
+                    alt="Fresh agricultural produce">
+                <div class="km-photo-label">🥬 Fresh Farm Produce</div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT -->
+    <section class="km-about">
+
+        <h2>🌍 Growing Together with Technology</h2>
+
+        <p>
+            Krushi Mitra is a smart agriculture web portal designed
+            to make useful agricultural information easier to access.
+            We aim to support farmers through digital technology,
+            AI-based tools and helpful farming information.
+        </p>
+
+    </section>
+
+
+    <footer class="km-footer">
+        © 2026 Krushi Mitra | Smart Agriculture Web Portal 🌱
+    </footer>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container">
+    <h2>🔔 Farmer Notifications</h2>
+
+    <p>Stay updated with important agricultural announcements and information.</p>
+
+    {% if notifications %}
+
+        <div class="notifications-container">
+
+            {% for n in notifications %}
+
+                <div class="notification-card">
+
+                    <h3>{{ n.title }}</h3>
+
+                    <p>{{ n.message }}</p>
+
+                    <small>
+                        {{ n.created_at.strftime("%d %B %Y, %I:%M %p") if n.created_at else "Date unavailable" }}
+                    </small>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-notifications">
+            <h3>📭 No Notifications Yet</h3>
+            <p>New agricultural announcements will appear here.</p>
+        </div>
+
+    {% endif %}
+
+</div>
+
+<style>
+.notifications-container {
+    margin-top: 25px;
+}
+
+.notification-card {
+    background: white;
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    border-left: 5px solid #2e7d32;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.notification-card h3 {
+    color: #2e7d32;
+    margin-bottom: 10px;
+}
+
+.notification-card p {
+    color: #444;
+    line-height: 1.6;
+}
+
+.notification-card small {
+    color: #777;
+}
+
+.empty-notifications {
+    margin-top: 30px;
+    padding: 30px;
+    background: white;
+    text-align: center;
+    border-radius: 10px;
+}
+</style>
+
+{% endblock %}

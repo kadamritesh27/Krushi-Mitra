@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>🌱 Crop Recommendation System</h1>
+<p>Enter your farm details to get suitable crop suggestions.</p>
+
+<div class="card">
+    <form method="POST">
+
+        <label>Soil Type</label>
+        <select name="soil_type" required>
+            <option value="">Select Soil Type</option>
+            <option value="Black">Black Soil</option>
+            <option value="Red">Red Soil</option>
+            <option value="Sandy">Sandy Soil</option>
+            <option value="Clay">Clay Soil</option>
+            <option value="Loamy">Loamy Soil</option>
+        </select>
+
+        <br><br>
+
+        <label>Soil pH (0–14)</label>
+        <input type="number" name="ph" min="0" max="14"
+               step="0.1" placeholder="Example: 7.0" required>
+
+        <br><br>
+
+        <label>Season</label>
+        <select name="season" required>
+            <option value="">Select Season</option>
+            <option value="Kharif">Kharif (Monsoon)</option>
+            <option value="Rabi">Rabi (Winter)</option>
+            <option value="Summer">Summer</option>
+        </select>
+
+        <br><br>
+
+        <label>Temperature (°C)</label>
+        <input type="number" name="temperature"
+               placeholder="Example: 28" required>
+
+        <br><br>
+
+        <label>Rainfall (mm)</label>
+        <input type="number" name="rainfall"
+               min="0" placeholder="Example: 800" required>
+
+        <br><br>
+
+        <label>Available Water</label>
+        <select name="water" required>
+            <option value="">Select Water Availability</option>
+            <option value="Low">Low</option>
+            <option value="Medium">Medium</option>
+            <option value="High">High</option>
+        </select>
+
+        <br><br>
+
+        <button type="submit">🌾 Get Crop Recommendation</button>
+
+    </form>
+</div>
+
+{% if recommendations %}
+    <h2>Recommended Crops</h2>
+
+    <div class="cards">
+        {% for crop in recommendations %}
+        <div class="card">
+            <h3>🌱 {{ crop }}</h3>
+        </div>
+        {% endfor %}
+    </div>
+{% endif %}
+
+{% if error %}
+    <p>{{ error }}</p>
+{% endif %}
+
+{% endblock %}

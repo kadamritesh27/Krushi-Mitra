@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Krushi Mitra | Smart Agriculture</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        /* Animated Sidebar */
+        .sidebar {
+            background: linear-gradient(180deg, #064e3b, #087443, #14532d);
+            padding: 25px 16px;
+            box-shadow: 5px 0 20px rgba(0,0,0,0.15);
+        }
+
+        .sidebar h2 {
+            color: #ffffff;
+            text-align: center;
+            font-size: 25px;
+            margin-bottom: 35px;
+            letter-spacing: 1px;
+        }
+
+        .menu-title {
+            color: #facc15;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin: 25px 10px 12px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #ecfdf5;
+            text-decoration: none;
+            padding: 12px 14px;
+            margin: 6px 0;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar a:hover {
+            background: rgba(255,255,255,0.17);
+            color: #facc15;
+            transform: translateX(7px);
+            border-left: 3px solid #facc15;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.12);
+        }
+
+        /* Header */
+        .main-content header {
+            background: linear-gradient(110deg, #ffffff, #ecfdf5);
+            border-bottom: 2px solid #d1fae5;
+            padding: 20px 25px;
+            border-radius: 0 0 15px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .main-content header h2 {
+            color: #065f46;
+            margin: 0;
+        }
+
+        .main-content header span {
+            color: #15803d;
+            font-weight: 600;
+        }
+
+        /* Smooth page animation */
+        main {
+            animation: pageAppear 0.7s ease;
+        }
+
+        @keyframes pageAppear {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Footer */
+        .main-content footer {
+            text-align: center;
+            color: #64748b;
+            padding: 20px;
+            margin-top: 30px;
+        }
+
+        /* Mobile responsive navigation */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                box-sizing: border-box;
+            }
+
+            .sidebar h2 {
+                margin-bottom: 15px;
+            }
+
+            .sidebar a {
+                display: inline-block;
+                margin: 4px;
+                padding: 10px;
+            }
+
+            .menu-title {
+                margin-top: 15px;
+            }
+
+            .main-content {
+                margin-left: 0 !important;
+                width: 100%;
+                box-sizing: border-box;
+            }
+
+            .main-content header {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <h2>🌱 Krushi Mitra</h2>
+
+    <p class="menu-title">MAIN MENU</p>
+
+    <a href="/">🏠 Home</a>
+    <a href="/dashboard">📊 Dashboard</a>
+    <a href="{{ url_for('chatbot') }}">🤖 AI Farming Assistant</a>
+    <a href="/profile">👤 My Profile</a>
+    <a href="/schemes">🏛️ Government Schemes</a>
+    <a href="/market">💰 Market Prices</a>
+    <a href="/mandi-prices">🌾 Mandi Prices</a>
+    <a href="/weather">🌦️ Weather</a>
+    <a href="/crop-recommendation">🌱 Crop Recommendation</a>
+    <a href="/plant-disease">🌿 Plant Disease Detection</a>
+    <a href="/notifications">🔔 Notifications</a>
+    <a href="/eligibility">📋 Eligibility Check</a>
+
+    <p class="menu-title">ACCOUNT</p>
+
+    {% if session.get('user_id') %}
+        <a href="/logout">🚪 Logout</a>
+    {% else %}
+        <a href="/login">🔑 Login</a>
+        <a href="/register">👤 Register</a>
+    {% endif %}
+
+</div>
+
+<div class="main-content">
+
+    <header>
+        <h2>Smart Agriculture Portal</h2>
+        <span>Welcome to Krushi Mitra 🌾</span>
+    </header>
+
+    <main>
+
+        {% for message in get_flashed_messages() %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+    <footer>
+        © 2026 Krushi Mitra | Smart Agriculture Portal
+    </footer>
+
+</div>
+
+</body>
+</html>

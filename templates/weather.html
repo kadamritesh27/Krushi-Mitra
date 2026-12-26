@@ -1,0 +1,373 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="weather-page">
+
+    <!-- Header -->
+    <div class="weather-header">
+        <div>
+            <span class="weather-tag">🌱 KRUSHI MITRA</span>
+            <h1>Weather & Agriculture Advisory</h1>
+            <p>Weather information to support better farming decisions.</p>
+        </div>
+        <div class="weather-icon">🌦️</div>
+    </div>
+
+    <!-- City Search -->
+    <div class="weather-search card">
+        <h3>📍 Check Your City Weather</h3>
+
+        <form method="POST">
+            <input
+                type="text"
+                name="city"
+                placeholder="Enter city name (Example: Parbhani)"
+                required
+            >
+
+            <button type="submit">Check Weather</button>
+        </form>
+    </div>
+
+    <!-- Error -->
+    {% if error %}
+        <div class="weather-error">
+            ⚠️ {{ error }}
+        </div>
+    {% endif %}
+
+    <!-- Current Weather -->
+    {% if weather %}
+
+        <h2 class="section-title">🌤️ Current Weather</h2>
+
+        <div class="weather-cards">
+
+            <div class="weather-card">
+                <span>📍</span>
+                <p>City</p>
+                <h2>{{ weather.city }}</h2>
+            </div>
+
+            <div class="weather-card">
+                <span>🌡️</span>
+                <p>Temperature</p>
+                <h2>{{ weather.temperature }} °C</h2>
+            </div>
+
+            <div class="weather-card">
+                <span>💧</span>
+                <p>Humidity</p>
+                <h2>{{ weather.humidity }}%</h2>
+            </div>
+
+            <div class="weather-card">
+                <span>💨</span>
+                <p>Wind Speed</p>
+                <h2>{{ weather.wind }} m/s</h2>
+            </div>
+
+            <div class="weather-card">
+                <span>☁️</span>
+                <p>Condition</p>
+                <h2>{{ weather.condition }}</h2>
+            </div>
+
+        </div>
+
+    {% endif %}
+
+    <!-- Agricultural Advisory -->
+    {% if advisory %}
+
+        <div class="advisory-section">
+
+            <h2>🌱 Agricultural Weather Advisory</h2>
+
+            <p class="advisory-subtitle">
+                General farming suggestions based on current weather
+                and forecast conditions.
+            </p>
+
+            {% for tip in advisory %}
+
+                <div class="advisory-card">
+                    <span>🌾</span>
+                    <p>{{ tip }}</p>
+                </div>
+
+            {% endfor %}
+
+            <p class="advisory-warning">
+                ⚠️ These are general weather-based suggestions.
+                Check local soil conditions and crop requirements
+                before making farming decisions.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+    <!-- Five Day Forecast -->
+    {% if forecast %}
+
+        <h2 class="section-title">📅 Five-Day Weather Forecast</h2>
+
+        <div class="forecast-cards">
+
+            {% for day in forecast %}
+
+                <div class="forecast-card">
+
+                    <h3>{{ day.date }}</h3>
+
+                    <div class="forecast-icon">🌦️</div>
+
+                    <p>{{ day.condition }}</p>
+
+                    <h3>
+                        {{ day.min_temp }}°C – {{ day.max_temp }}°C
+                    </h3>
+
+                    <p class="rain-info">
+                        🌧️ Rain Probability: {{ day.rain }}%
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+
+<style>
+
+.weather-page {
+    max-width: 1200px;
+    margin: 25px auto;
+    padding: 15px;
+}
+
+/* Header */
+
+.weather-header {
+    background: linear-gradient(120deg, #14532d, #2e8b57);
+    color: white;
+    padding: 35px;
+    border-radius: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.weather-tag {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #d1fae5;
+}
+
+.weather-header h1 {
+    font-size: 30px;
+    margin: 12px 0;
+}
+
+.weather-header p {
+    color: #e5f5e9;
+}
+
+.weather-icon {
+    font-size: 65px;
+}
+
+/* Search */
+
+.weather-search {
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+.weather-search form {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.weather-search input {
+    flex: 1;
+    min-width: 200px;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.weather-search button {
+    background: #166534;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 13px 25px;
+    cursor: pointer;
+}
+
+.weather-search button:hover {
+    background: #14532d;
+}
+
+/* Current weather */
+
+.section-title {
+    margin: 30px 0 18px;
+    color: #166534;
+}
+
+.weather-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 18px;
+}
+
+.weather-card {
+    background: white;
+    padding: 22px;
+    border-radius: 13px;
+    text-align: center;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+    border-bottom: 4px solid #2e8b57;
+}
+
+.weather-card span {
+    font-size: 32px;
+}
+
+.weather-card p {
+    color: #64748b;
+}
+
+.weather-card h2 {
+    color: #166534;
+    font-size: 20px;
+}
+
+/* Agricultural advisory */
+
+.advisory-section {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 15px;
+    padding: 25px;
+    margin-top: 30px;
+}
+
+.advisory-section h2 {
+    color: #166534;
+}
+
+.advisory-subtitle {
+    color: #64748b;
+}
+
+.advisory-card {
+    background: white;
+    padding: 15px;
+    margin-top: 13px;
+    border-radius: 9px;
+    display: flex;
+    gap: 13px;
+    align-items: flex-start;
+    border-left: 4px solid #16a34a;
+}
+
+.advisory-card span {
+    font-size: 24px;
+}
+
+.advisory-card p {
+    margin: 3px 0;
+    line-height: 1.6;
+}
+
+.advisory-warning {
+    margin-top: 20px;
+    padding: 12px;
+    background: #fff8df;
+    border-radius: 8px;
+    color: #854d0e;
+    font-size: 13px;
+}
+
+/* Forecast */
+
+.forecast-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 18px;
+}
+
+.forecast-card {
+    background: white;
+    padding: 20px;
+    border-radius: 13px;
+    text-align: center;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+}
+
+.forecast-card h3 {
+    color: #166534;
+}
+
+.forecast-icon {
+    font-size: 38px;
+    margin: 12px;
+}
+
+.rain-info {
+    color: #2563eb;
+    font-weight: bold;
+}
+
+/* Error */
+
+.weather-error {
+    background: #fee2e2;
+    color: #991b1b;
+    padding: 15px;
+    border-radius: 9px;
+    margin: 20px 0;
+}
+
+/* Mobile */
+
+@media (max-width: 650px) {
+
+    .weather-header {
+        padding: 23px;
+    }
+
+    .weather-header h1 {
+        font-size: 23px;
+    }
+
+    .weather-icon {
+        font-size: 40px;
+    }
+
+    .weather-search form {
+        flex-direction: column;
+    }
+
+    .weather-search button {
+        width: 100%;
+    }
+
+}
+
+</style>
+
+{% endblock %}

@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container" style="max-width: 850px; margin: auto;">
+
+    <h2>🌾 Government Scheme Eligibility Checker</h2>
+
+    <p>Enter your farming details to check preliminary eligibility guidance.</p>
+
+    <form method="POST" style="background: #f0f8f0; padding: 25px; border-radius: 12px;">
+
+        <label><b>Select Government Scheme</b></label>
+
+        <select name="scheme_id" required style="width:100%; padding:12px; margin:10px 0 20px;">
+            <option value="">-- Select Scheme --</option>
+
+            {% for scheme in schemes %}
+            <option value="{{ scheme.id }}">
+                {{ scheme.name }}
+            </option>
+            {% endfor %}
+
+        </select>
+
+        <label><b>Farmer Category</b></label>
+
+        <select name="farmer_type" required style="width:100%; padding:12px; margin:10px 0 20px;">
+            <option value="">-- Select Category --</option>
+            <option value="landowner">Landowner Farmer</option>
+            <option value="tenant">Tenant Farmer</option>
+            <option value="other">Other Farming Category</option>
+        </select>
+
+        <label><b>Do you own agricultural land?</b></label>
+
+        <select name="owns_land" required style="width:100%; padding:12px; margin:10px 0 20px;">
+            <option value="">-- Select --</option>
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+        </select>
+
+        <label><b>Are you currently growing crops?</b></label>
+
+        <select name="grows_crop" required style="width:100%; padding:12px; margin:10px 0 20px;">
+            <option value="">-- Select --</option>
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+            <option value="not_sure">Not Sure</option>
+        </select>
+
+        <button type="submit" style="background:#168044; color:white; padding:13px 25px; border:none; border-radius:8px; cursor:pointer;">
+            Check Eligibility
+        </button>
+
+    </form>
+
+    {% if result %}
+
+    <div style="margin-top:25px; padding:20px; background:#e8f5e9; border-left:5px solid #168044; border-radius:10px;">
+
+        {% if result is mapping %}
+
+            <h3>Eligibility Result</h3>
+
+            <h4>{{ result.status }}</h4>
+
+            <p><b>Scheme:</b> {{ result.scheme }}</p>
+
+            <p>{{ result.message }}</p>
+
+            <hr>
+
+            <p><b>Scheme Eligibility Criteria:</b></p>
+
+            <p>{{ result.criteria }}</p>
+
+        {% else %}
+
+            <p>{{ result }}</p>
+
+        {% endif %}
+
+    </div>
+
+    {% endif %}
+
+    <p style="margin-top:20px; color:#777;">
+        Note: This tool provides preliminary guidance only.
+        Final eligibility is decided by the respective government department.
+    </p>
+
+</div>
+
+{% endblock %}

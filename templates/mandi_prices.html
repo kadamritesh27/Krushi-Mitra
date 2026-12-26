@@ -1,0 +1,551 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+/* Main Dashboard */
+.mandi-page {
+    max-width: 1250px;
+    margin: 25px auto;
+    padding: 20px;
+    color: #183b2a;
+    font-family: Arial, sans-serif;
+}
+
+/* Hero Section */
+.mandi-hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(120deg, #064e32, #15803d, #65a30d);
+    border-radius: 24px;
+    padding: 55px 40px;
+    color: white;
+    margin-bottom: 28px;
+    box-shadow: 0 12px 30px rgba(22, 101, 52, 0.2);
+}
+
+.mandi-hero::after {
+    content: "🌾";
+    position: absolute;
+    right: 65px;
+    bottom: -25px;
+    font-size: 150px;
+    opacity: 0.18;
+    transform: rotate(-15deg);
+}
+
+.hero-label {
+    display: inline-block;
+    background: rgba(255,255,255,0.17);
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-size: 13px;
+    margin-bottom: 18px;
+    letter-spacing: 1px;
+}
+
+.mandi-hero h1 {
+    font-size: 38px;
+    margin: 0 0 15px;
+    color: white;
+    font-weight: 800;
+}
+
+.mandi-hero p {
+    font-size: 16px;
+    color: #e1f5e5;
+    max-width: 600px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* Information Cards */
+.mandi-info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+.mandi-info {
+    background: white;
+    padding: 20px;
+    border-radius: 16px;
+    border: 1px solid #e1efdf;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.04);
+    transition: 0.3s;
+}
+
+.mandi-info:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(22,101,52,0.12);
+}
+
+.info-icon {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.mandi-info h3 {
+    color: #166534;
+    margin: 0 0 7px;
+    font-size: 17px;
+}
+
+.mandi-info p {
+    color: #64748b;
+    font-size: 13px;
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* Search Card */
+.mandi-search-card {
+    background: linear-gradient(145deg, #ffffff, #f0fdf4);
+    border: 1px solid #dcefdc;
+    padding: 30px;
+    border-radius: 20px;
+    margin-bottom: 28px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.section-heading .heading-icon {
+    background: #dcfce7;
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    font-size: 24px;
+}
+
+.section-heading h2 {
+    margin: 0;
+    color: #14532d;
+    font-size: 23px;
+}
+
+.section-heading p {
+    margin: 5px 0 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.mandi-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 18px;
+    align-items: end;
+}
+
+.mandi-form label {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    color: #28543a;
+    margin-bottom: 9px;
+}
+
+.mandi-form select {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #cbdcc9;
+    border-radius: 11px;
+    background: white;
+    color: #334155;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.mandi-form select:focus {
+    border-color: #16a34a;
+    box-shadow: 0 0 0 3px rgba(22,163,74,0.12);
+}
+
+.mandi-search-btn {
+    padding: 15px 25px;
+    border: none;
+    border-radius: 11px;
+    background: linear-gradient(120deg, #15803d, #22a447);
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 5px 12px rgba(22,163,74,0.2);
+}
+
+.mandi-search-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 18px rgba(22,163,74,0.3);
+}
+
+/* Results */
+.mandi-results {
+    background: white;
+    padding: 28px;
+    border-radius: 20px;
+    border: 1px solid #e2eee1;
+    box-shadow: 0 7px 25px rgba(0,0,0,0.05);
+    margin-bottom: 28px;
+}
+
+.results-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.results-heading h2 {
+    color: #14532d;
+    margin: 0;
+    font-size: 23px;
+}
+
+.results-badge {
+    background: #dcfce7;
+    color: #166534;
+    padding: 8px 15px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.mandi-table-wrapper {
+    overflow-x: auto;
+    border-radius: 12px;
+}
+
+.mandi-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+}
+
+.mandi-table th {
+    background: #14532d;
+    color: white;
+    padding: 17px 14px;
+    text-align: left;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.mandi-table td {
+    padding: 16px 14px;
+    border-bottom: 1px solid #edf3ec;
+    font-size: 14px;
+    color: #475569;
+}
+
+.mandi-table tbody tr {
+    transition: 0.2s;
+}
+
+.mandi-table tbody tr:hover {
+    background: #f0fdf4;
+}
+
+.market-name {
+    color: #166534;
+    font-weight: bold;
+}
+
+.modal-price {
+    display: inline-block;
+    background: #dcfce7;
+    color: #166534;
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-weight: 800;
+}
+
+/* Error Message */
+.mandi-error {
+    background: #fffaf0;
+    border: 1px solid #fed7aa;
+    border-left: 5px solid #f97316;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+}
+
+.mandi-error h3 {
+    color: #c2410c;
+    margin-top: 0;
+}
+
+.mandi-error p {
+    color: #9a3412;
+    line-height: 1.6;
+}
+
+/* Footer Note */
+.mandi-footer {
+    background: linear-gradient(120deg, #ecfdf5, #f7fee7);
+    border: 1px solid #d9f0d6;
+    padding: 22px;
+    border-radius: 16px;
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.mandi-footer-icon {
+    font-size: 32px;
+}
+
+.mandi-footer p {
+    color: #3f6849;
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Responsive Design */
+@media(max-width: 750px) {
+    .mandi-page {
+        padding: 10px;
+    }
+
+    .mandi-hero {
+        padding: 35px 22px;
+    }
+
+    .mandi-hero h1 {
+        font-size: 27px;
+    }
+
+    .mandi-hero::after {
+        right: 10px;
+        font-size: 85px;
+    }
+
+    .mandi-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .mandi-form {
+        grid-template-columns: 1fr;
+    }
+
+    .mandi-search-btn {
+        width: 100%;
+    }
+
+    .mandi-search-card,
+    .mandi-results {
+        padding: 20px;
+    }
+}
+</style>
+
+
+<div class="mandi-page">
+
+    <!-- Hero Section -->
+    <div class="mandi-hero">
+
+        <div class="hero-label">
+            🌱 SMART AGRICULTURE PLATFORM
+        </div>
+
+        <h1>🌾 Mandi Market Prices</h1>
+
+        <p>
+            Empowering farmers with agricultural market information.
+            Explore government-reported commodity prices and make
+            better decisions for your farming business.
+        </p>
+
+    </div>
+
+
+    <!-- Information Cards -->
+    <div class="mandi-info-grid">
+
+        <div class="mandi-info">
+            <div class="info-icon">🌱</div>
+            <h3>Crop Information</h3>
+            <p>Explore prices for different agricultural commodities.</p>
+        </div>
+
+        <div class="mandi-info">
+            <div class="info-icon">🏪</div>
+            <h3>Market Details</h3>
+            <p>Discover market-wise agricultural price information.</p>
+        </div>
+
+        <div class="mandi-info">
+            <div class="info-icon">📊</div>
+            <h3>Price Comparison</h3>
+            <p>Compare minimum, maximum and modal market prices.</p>
+        </div>
+
+    </div>
+
+
+    <!-- Search Section -->
+    <div class="mandi-search-card">
+
+        <div class="section-heading">
+            <div class="heading-icon">🔍</div>
+
+            <div>
+                <h2>Find Mandi Prices</h2>
+                <p>Select your state and agricultural commodity.</p>
+            </div>
+        </div>
+
+        <form method="POST" class="mandi-form">
+
+            <div>
+                <label>📍 Select State</label>
+
+                <select name="state" required>
+                    <option value="">Choose your state</option>
+                    <option value="Maharashtra">Maharashtra</option>
+                    <option value="Madhya Pradesh">Madhya Pradesh</option>
+                    <option value="Gujarat">Gujarat</option>
+                    <option value="Karnataka">Karnataka</option>
+                    <option value="Rajasthan">Rajasthan</option>
+                </select>
+            </div>
+
+            <div>
+                <label>🌾 Select Crop</label>
+
+                <select name="commodity" required>
+                    <option value="">Choose a crop</option>
+                    <option value="Soyabean">Soybean</option>
+                    <option value="Wheat">Wheat</option>
+                    <option value="Cotton">Cotton</option>
+                    <option value="Onion">Onion</option>
+                    <option value="Maize">Maize</option>
+                    <option value="Gram">Gram</option>
+                </select>
+            </div>
+
+            <button type="submit" class="mandi-search-btn">
+                🔍 Search Prices
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- Market Results -->
+    {% if prices %}
+
+    <div class="mandi-results">
+
+        <div class="results-heading">
+            <h2>📊 Market Price Results</h2>
+
+            <span class="results-badge">
+                {{ prices|length }} Records Found
+            </span>
+        </div>
+
+        <div class="mandi-table-wrapper">
+
+            <table class="mandi-table">
+
+                <thead>
+                    <tr>
+                        <th>🏪 Market</th>
+                        <th>🌾 Commodity</th>
+                        <th>Minimum Price</th>
+                        <th>Maximum Price</th>
+                        <th>⭐ Modal Price</th>
+                        <th>📅 Arrival Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for item in prices %}
+
+                    <tr>
+                        <td class="market-name">
+                            {{ item.market }}
+                        </td>
+
+                        <td>{{ item.commodity }}</td>
+
+                        <td>₹{{ item.min_price }}</td>
+
+                        <td>₹{{ item.max_price }}</td>
+
+                        <td>
+                            <span class="modal-price">
+                                ₹{{ item.modal_price }}
+                            </span>
+                        </td>
+
+                        <td>{{ item.date }}</td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+
+    <!-- Error Message -->
+    {% if error %}
+
+    <div class="mandi-error">
+
+        <h3>⚠️ Market Data Not Available</h3>
+
+        <p>{{ error }}</p>
+
+        <p>
+            Please try another crop or state.
+            Government market records may not be available
+            for every commodity.
+        </p>
+
+    </div>
+
+    {% endif %}
+
+
+    <!-- Information Footer -->
+    <div class="mandi-footer">
+
+        <div class="mandi-footer-icon">ℹ️</div>
+
+        <p>
+            <strong>Important Information:</strong>
+            Market prices are obtained from government market data.
+            Prices are generally reported in ₹ per quintal.
+            Data availability and arrival dates depend on government
+            records. These prices are not guaranteed to be live.
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}
