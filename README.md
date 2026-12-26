@@ -275,3 +275,14 @@ Developed as an academic project to support digital agriculture and provide farm
 ## 📄 License
 
 This project is developed for educational purposes.
+## 🎓 Academic Project Disclaimer
+
+Krushi Mitra is developed as a final-year academic project for educational and demonstration purposes. The information and predictions provided by this portal are intended to assist farmers and should not replace professional agricultural advice or official government information.
+
+## 🙏 Acknowledgements
+
+We would like to express our sincere gratitude to our project guide, faculty members, and department for their valuable guidance and support throughout the development of Krushi Mitra.
+
+We also acknowledge the developers and providers of the technologies and services used in this project, including Python, Flask, MySQL, Google Gemini API, OpenWeatherMap, TensorFlow, and Data.gov.in.
+
+Finally, we thank our college for providing the opportunity and resources to complete this academic project.
