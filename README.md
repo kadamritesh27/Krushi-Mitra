@@ -198,18 +198,34 @@ http://127.0.0.1:5000
 ## 📸 Screenshots
 
 Screenshots of the application will be added here.
+## 📸 Project Screenshots
 
-Suggested screenshots:
+### Home Page
+![Home Page](docs/screenshots/home.png)
 
-1. Home Page
-2. Farmer Dashboard
-3. Government Schemes
-4. Market and Mandi Prices
-5. Weather Forecast
-6. Crop Recommendation
-7. Plant Disease Detection
-8. AI Farming Chatbot
-9. Scheme Eligibility Checker
+### Farmer Dashboard
+![Dashboard](docs/screenshots/dashboard.png)
+
+### Plant Disease Detection
+![Plant Disease Detection](docs/screenshots/plant-disease.png)
+
+### Weather Forecast
+![Weather](docs/screenshots/weather.png)
+
+### Government Schemes
+![Government Schemes](docs/screenshots/schemes.png)
+
+### Mandi Prices
+![Mandi Prices](docs/screenshots/mandi-prices.png)
+
+### Crop Recommendation
+![Crop Recommendation](docs/screenshots/crop-recommendation.png)
+
+### AI Farming Assistant
+![AI Chatbot](docs/screenshots/chatbot.png)
+
+### Scheme Eligibility Checker
+![Eligibility Checker](docs/screenshots/eligibility.png)
 
 Store screenshots in a folder such as `docs/screenshots/` and add them to this section.
 
