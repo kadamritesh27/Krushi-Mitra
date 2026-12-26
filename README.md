@@ -1,3 +1,4 @@
+![Krushi Mitra Banner](banner.png)
 # 🌱 Krushi Mitra – Smart Agriculture Web Portal
 
 ### Smart Farming, Better Future.
